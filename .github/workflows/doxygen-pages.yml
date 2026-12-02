@@ -6,6 +6,7 @@ on:
     paths:
       - "ComputerLearner/Assets/Scripts/**"
       - "Documentation/Doxyfile/Doxyfile"
+      - "Documentation/Pages/**"
       - ".github/workflows/doxygen-pages.yml"
   workflow_dispatch:
 
@@ -31,6 +32,11 @@ jobs:
 
       - name: Generate Doxygen
         run: doxygen Documentation/Doxyfile/Doxyfile
+
+      - name: Copy Pages landing site
+        run: |
+          cp -r Documentation/Pages/. site/
+          touch site/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

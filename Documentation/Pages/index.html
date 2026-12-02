@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComputerLearner — Documentation Portal</title>
+  <style>
+    :root {
+      --desktop-bg: #b7cde4;
+      --window-bg: #f6f4eb;
+      --card-bg: #ffffff;
+      --notice-bg: #f7f0c6;
+      --border: #1e293b;
+      --titlebar-blue: #2563b8;
+      --close-red: #e14b4b;
+      --btn-gold: #f3c13a;
+      --btn-green: #2db872;
+      --btn-blue: #2563b8;
+      --text: #1e293b;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--desktop-bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Classic Retro Window */
+    .win {
+      background: var(--window-bg);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.18);
+    }
+
+    .win-titlebar {
+      background: var(--titlebar-blue);
+      color: #ffffff;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 20px;
+      height: 18px;
+      border: 1.5px solid var(--border);
+      background: #e2e8f0;
+      color: var(--border);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .win-btn.close {
+      background: var(--close-red);
+      color: #ffffff;
+    }
+
+    .win-body {
+      padding: 20px 24px;
+    }
+
+    /* Custom Retro Desktop Banner (replaces old sky banner) */
+    .banner-strip {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563b8 60%, #3b82f6 100%);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.18);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #ffffff;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .banner-logo {
+      width: 64px;
+      height: 64px;
+      background: var(--window-bg);
+      border: 2px solid var(--border);
+      padding: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .banner-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-sub {
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+
+    .banner-badge {
+      background: var(--btn-gold);
+      color: var(--border);
+      border: 2px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .banner-badge img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    /* Welcome Hero Window */
+    .welcome-body {
+      text-align: center;
+      padding: 26px 24px;
+    }
+
+    .welcome-body h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .welcome-body p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .retro-btn {
+      display: inline-block;
+      min-width: 195px;
+      padding: 10px 18px;
+      border: 2px solid var(--border);
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .retro-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .retro-btn.gold {
+      background: var(--btn-gold);
+      color: var(--border);
+    }
+
+    .retro-btn.green {
+      background: var(--btn-green);
+      color: #ffffff;
+    }
+
+    .retro-btn.blue {
+      background: var(--btn-blue);
+      color: #ffffff;
+    }
+
+    /* Yellow Notice Box */
+    .notice-box {
+      background: var(--notice-bg);
+      border: 2px solid var(--border);
+      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.14);
+      padding: 14px 18px;
+      font-size: 13.5px;
+    }
+
+    .notice-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    /* 2x2 Feature Cards Grid */
+    .intro-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plain-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .plain-card h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .plain-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 3-Column Colored-Header Cards (matching Roadmap style) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .header-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-card-top {
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .header-card-top.green {
+      background: var(--btn-green);
+      color: #ffffff;
+    }
+
+    .header-card-top.gold {
+      background: var(--btn-gold);
+      color: var(--border);
+    }
+
+    .header-card-top.blue {
+      background: var(--btn-blue);
+      color: #ffffff;
+    }
+
+    .header-card-body {
+      padding: 12px 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .header-card-body ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .header-card-body li {
+      margin-bottom: 4px;
+    }
+
+    .card-link {
+      margin-top: auto;
+      display: inline-block;
+      font-weight: 700;
+      color: var(--titlebar-blue);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Sprites / Apps Showcase */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .app-tile {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-tile img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .app-tile span {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .footer-bar {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text);
+      padding-top: 4px;
+    }
+
+    .footer-bar a {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-bar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Custom Retro Banner (replaces old itch.io sky banner) -->
+    <div class="banner-strip">
+      <div class="banner-left">
+        <img src="assets/game-logo.png" alt="ComputerLearner Logo" class="banner-logo" />
+        <div>
+          <div class="banner-title">ComputerLearner</div>
+          <div class="banner-sub">Team Compass · Game Lab 5: Games for Learning · Nord University</div>
+        </div>
+      </div>
+      <div class="banner-badge">
+        <img src="assets/logo.png" alt="Team Compass" />
+        <span>Unity &amp; C# Docs Portal</span>
+      </div>
+    </div>
+
+    <!-- Welcome Window -->
+    <section class="win">
+      <div class="win-titlebar">
+        <span>Welcome to ComputerLearner!</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">×</span>
+        </div>
+      </div>
+      <div class="welcome-body">
+        <h1>ComputerLearner</h1>
+        <p>
+          A game that turns the desktop into a playground, so children aged 5–12 can learn to use the mouse,
+          the keyboard, and their first computer tools—backed by full Doxygen C# API documentation.
+        </p>
+        <div class="btn-row">
+          <a href="./doxygen/" class="retro-btn gold">Open Doxygen Docs</a>
+          <a href="./doxygen/annotated.html" class="retro-btn green">Browse C# Classes</a>
+          <a href="https://github.com/Juliiaa24/GameLab5-TeamCompass" class="retro-btn blue" target="_blank" rel="noopener">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notice Box -->
+    <div class="notice-box">
+      <strong>Academic project &amp; live code documentation</strong>
+      Developed by Team Compass for Game Lab 5 at Nord University. The Doxygen reference below is auto-generated from <code>ComputerLearner/Assets/Scripts</code> on every push to <code>main</code>.
+    </div>
+
+    <!-- What is ComputerLearner? Window -->
+    <section class="win">
+      <div class="win-titlebar">
+        <span>What is ComputerLearner?</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">×</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <p class="intro-text">
+          ComputerLearner simulates a real desktop. Children move windows, click, aim, drag, and type in a safe place where nothing can break, learning the basics of using a computer while they play.
+        </p>
+        <div class="grid-2">
+          <div class="plain-card">
+            <h3>Real desktop feel</h3>
+            <p>Move, resize, minimize, and organize windows, folders, Paint, and Notepad just like on a real computer.</p>
+          </div>
+          <div class="plain-card">
+            <h3>16 progressive levels</h3>
+            <p>Guided tasks and mini-games across Beginner, Intermediate, and Advanced learning paths.</p>
+          </div>
+          <div class="plain-card">
+            <h3>Pointy &amp; visual demos</h3>
+            <p>Pointy the mascot, animated video previews, and custom pixel-art targets guide learners in EN, ES, and NO.</p>
+          </div>
+          <div class="plain-card">
+            <h3>Teacher Mode &amp; LAN</h3>
+            <p>PIN-protected classroom dashboard to configure student paths, broadcast settings, and export playtest data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doxygen Documentation Window -->
+    <section class="win">
+      <div class="win-titlebar">
+        <span>Doxygen Code Documentation</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">×</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="grid-3">
+          <div class="header-card">
+            <div class="header-card-top green">Classes &amp; Hierarchy</div>
+            <div class="header-card-body">
+              <ul>
+                <li>All C# classes &amp; structs</li>
+                <li>MonoBehaviour inheritance</li>
+                <li>Namespaces &amp; interfaces</li>
+              </ul>
+              <a href="./doxygen/annotated.html" class="card-link">Open Class List →</a>
+            </div>
+          </div>
+
+          <div class="header-card">
+            <div class="header-card-top gold">Source Files</div>
+            <div class="header-card-body">
+              <ul>
+                <li>DesktopSystem &amp; Apps</li>
+                <li>Tasks &amp; Assessment</li>
+                <li>Managers, UI &amp; Networking</li>
+              </ul>
+              <a href="./doxygen/files.html" class="card-link">Browse Files →</a>
+            </div>
+          </div>
+
+          <div class="header-card">
+            <div class="header-card-top blue">Full API Portal</div>
+            <div class="header-card-body">
+              <ul>
+                <li>Doxygen main index</li>
+                <li>Searchable symbol tree</li>
+                <li>Auto-updated via Actions</li>
+              </ul>
+              <a href="./doxygen/" class="card-link">Open Doxygen Home →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps & Targets Window -->
+    <section class="win">
+      <div class="win-titlebar">
+        <span>Desktop Apps &amp; Targets</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">×</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="apps-grid">
+          <div class="app-tile">
+            <img src="assets/icon-folder.png" alt="File Explorer" />
+            <span>File Explorer</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/icon-paint.png" alt="Paint" />
+            <span>Paint</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/icon-notepad.png" alt="Notepad" />
+            <span>Notepad</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/icon-bin.png" alt="Recycle Bin" />
+            <span>Recycle Bin</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/target-rightclick.png" alt="Right Click Target" />
+            <span>Right Click</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/target-glass.png" alt="Double Click Target" />
+            <span>Double Click</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/target-hold.png" alt="Hold Target" />
+            <span>Click &amp; Hold</span>
+          </div>
+          <div class="app-tile">
+            <img src="assets/icon-medal.png" alt="Medals" />
+            <span>Medals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-bar">
+      ComputerLearner · Team Compass · <a href="./doxygen/">Doxygen API</a> · <a href="https://github.com/Juliiaa24/GameLab5-TeamCompass" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</body>
+</html>

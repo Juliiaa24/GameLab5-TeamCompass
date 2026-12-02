@@ -19,6 +19,8 @@ HIDE_UNDOC_CLASSES     = NO
 GENERATE_HTML          = YES
 GENERATE_LATEX         = NO
 HTML_TIMESTAMP         = NO
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = Documentation/Pages/doxygen-custom.css
 
 MARKDOWN_SUPPORT       = YES
 AUTOLINK_SUPPORT       = YES
