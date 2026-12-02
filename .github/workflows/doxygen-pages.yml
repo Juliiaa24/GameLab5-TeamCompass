@@ -31,7 +31,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y doxygen
 
       - name: Generate Doxygen
-        run: doxygen Documentation/Doxyfile/Doxyfile
+        run: |
+          mkdir -p site/doxygen
+          doxygen Documentation/Doxyfile/Doxyfile
 
       - name: Copy Pages landing site
         run: |
