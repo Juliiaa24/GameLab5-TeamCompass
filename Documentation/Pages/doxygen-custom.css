@@ -1,5 +1,8 @@
-/* ComputerLearner Retro Desktop Theme for Doxygen */
+/* ComputerLearner Retro Desktop Light Theme for Doxygen (forces light mode even on dark OS/browsers) */
+html,
 :root {
+  color-scheme: light !important;
+
   --desktop-bg: #b7cde4;
   --window-bg: #f6f4eb;
   --card-bg: #ffffff;
@@ -10,170 +13,266 @@
   --text: #1e293b;
   --text-muted: #475569;
 
-  /* Doxygen CSS variables (for Doxygen 1.9+ / 1.10+) */
-  --page-background-color: #f6f4eb;
-  --page-foreground-color: #1e293b;
-  --page-secondary-foreground-color: #475569;
-  --page-link-color: #2563b8;
-  --page-visited-link-color: #1d4ed8;
-  --top-background-color: #2563b8;
-  --top-foreground-color: #ffffff;
-  --nav-background-color: #e8eef6;
-  --nav-foreground-color: #1e293b;
-  --nav-border-color: #1e293b;
-  --nav-text-normal-color: #1e293b;
-  --nav-text-hover-color: #ffffff;
-  --nav-text-active-color: #ffffff;
-  --nav-menu-button-color: #ffffff;
-  --header-background-color: #2563b8;
-  --header-foreground-color: #ffffff;
-  --memdef-border-color: #1e293b;
-  --memdef-title-background-color: #e8eef6;
-  --memdef-proto-background-color: #ffffff;
-  --memdef-doc-background-color: #ffffff;
-  --table-cell-border-color: #cbd5e1;
-  --table-header-background-color: #2563b8;
-  --table-header-foreground-color: #ffffff;
-  --code-background-color: #ffffff;
-  --code-border-color: #1e293b;
+  /* Override Doxygen 1.15 light & dark CSS variables */
+  --page-background-color: #f6f4eb !important;
+  --page-foreground-color: #1e293b !important;
+  --page-secondary-foreground-color: #475569 !important;
+  --page-link-color: #2563b8 !important;
+  --page-visited-link-color: #1d4ed8 !important;
+  --top-background-color: #2563b8 !important;
+  --top-foreground-color: #ffffff !important;
+  --nav-background-color: #e8eef6 !important;
+  --nav-foreground-color: #1e293b !important;
+  --nav-border-color: #1e293b !important;
+  --nav-text-normal-color: #1e293b !important;
+  --nav-text-hover-color: #1e293b !important;
+  --nav-text-active-color: #1e293b !important;
+  --nav-menu-button-color: #1e293b !important;
+  --nav-arrow-color: #1e293b !important;
+  --nav-arrow-selected-color: #ffffff !important;
+  --header-background-color: #2563b8 !important;
+  --header-foreground-color: #ffffff !important;
+  --memdef-border-color: #1e293b !important;
+  --memdef-title-background-color: #e8eef6 !important;
+  --memdef-proto-background-color: #ffffff !important;
+  --memdef-doc-background-color: #ffffff !important;
+  --memdecl-background-color: #ffffff !important;
+  --memdecl-border-color: #cbd5e1 !important;
+  --memdecl-foreground-color: #1e293b !important;
+  --memdecl-separator-color: #cbd5e1 !important;
+  --memdecl-template-color: #2563b8 !important;
+  --table-cell-border-color: #cbd5e1 !important;
+  --table-header-background-color: #2563b8 !important;
+  --table-header-foreground-color: #ffffff !important;
+  --code-background-color: #ffffff !important;
+  --code-border-color: #1e293b !important;
+  --search-background-color: #ffffff !important;
+  --search-foreground-color: #1e293b !important;
+  --search-magnification-background-color: #f3c13a !important;
+  --toc-background-color: #dce7f5 !important;
+  --toc-border-color: #1e293b !important;
+  --toc-header-color: #1e293b !important;
+  --toc-foreground-color: #1e293b !important;
+  --footer-background-color: #e8eef6 !important;
+  --footer-foreground-color: #1e293b !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  :root {
+    color-scheme: light !important;
+    --page-background-color: #f6f4eb !important;
+    --page-foreground-color: #1e293b !important;
+    --page-secondary-foreground-color: #475569 !important;
+    --page-link-color: #2563b8 !important;
+    --page-visited-link-color: #1d4ed8 !important;
+    --memdecl-background-color: #ffffff !important;
+    --memdecl-foreground-color: #1e293b !important;
+    --memdef-proto-background-color: #ffffff !important;
+    --memdef-doc-background-color: #ffffff !important;
+    --toc-background-color: #dce7f5 !important;
+    --toc-foreground-color: #1e293b !important;
+    --footer-background-color: #e8eef6 !important;
+    --footer-foreground-color: #1e293b !important;
+  }
 }
 
 body {
-  background-color: var(--window-bg);
-  color: var(--text);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f6f4eb !important;
+  color: #1e293b !important;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
 }
 
 /* Classic Blue Title Area */
 #top {
-  background-color: var(--window-bg);
-  border-bottom: 2px solid var(--border);
+  background-color: #f6f4eb !important;
+  border-bottom: 2px solid #1e293b !important;
 }
 
 #titlearea {
-  background: var(--titlebar-blue);
-  color: #ffffff;
-  border-bottom: 2px solid var(--border);
-  padding: 8px 14px;
+  background: #2563b8 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #1e293b !important;
+  padding: 8px 14px !important;
 }
 
 #projectname {
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.45rem;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 1.45rem !important;
 }
 
 #projectbrief {
-  color: #dbeafe;
+  color: #dbeafe !important;
 }
 
 /* Navigation Bar */
 .sm-dox {
-  background: #e8eef6;
-  border-bottom: 2px solid var(--border);
+  background: #e8eef6 !important;
+  border-bottom: 2px solid #1e293b !important;
 }
 
 .sm-dox a,
 .sm-dox a:focus,
 .sm-dox a:hover,
 .sm-dox a:active {
-  color: var(--text);
-  font-weight: 700;
+  color: #1e293b !important;
+  font-weight: 700 !important;
 }
 
 .sm-dox a:hover,
 .sm-dox li.current > a {
-  background: var(--gold);
-  color: var(--border);
+  background: #f3c13a !important;
+  color: #1e293b !important;
 }
 
-/* Left Treeview Sidebar */
+/* Left Treeview & Right Page Nav Sidebars */
+#side-nav,
+#nav-tree,
+#page-nav,
+#page-nav-tree {
+  background-color: #dce7f5 !important;
+  color: #1e293b !important;
+}
+
 #side-nav {
-  background-color: #dce7f5;
-  border-right: 2px solid var(--border);
+  border-right: 2px solid #1e293b !important;
 }
 
-#nav-tree {
-  background-color: #dce7f5;
+#page-nav {
+  border-left: 2px solid #1e293b !important;
 }
 
-#nav-tree .selected {
-  background: var(--titlebar-blue);
-  color: #ffffff;
+#nav-tree a,
+#page-nav a {
+  color: #1e293b !important;
 }
 
-#nav-tree .selected a {
-  color: #ffffff;
+#nav-tree .selected,
+#page-nav .selected {
+  background: #2563b8 !important;
+  color: #ffffff !important;
+}
+
+#nav-tree .selected a,
+#page-nav .selected a {
+  color: #ffffff !important;
 }
 
 /* Main Content Area */
-#doc-content {
-  background-color: var(--window-bg);
+#doc-content,
+.contents {
+  background-color: #f6f4eb !important;
+  color: #1e293b !important;
 }
 
 div.header {
-  background: var(--titlebar-blue);
-  color: #ffffff;
-  border-bottom: 2px solid var(--border);
-  padding: 10px 16px;
+  background: #2563b8 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #1e293b !important;
+  padding: 10px 16px !important;
 }
 
-div.header .title {
-  color: #ffffff;
-  font-weight: 800;
+div.header .title,
+div.header .ingroups a {
+  color: #ffffff !important;
+  font-weight: 800 !important;
 }
 
 div.header .summary a {
-  color: var(--gold);
-  font-weight: 700;
+  color: #f3c13a !important;
+  font-weight: 700 !important;
 }
 
-/* Member Cards & Code Blocks */
+/* Section Headers (Public Attributes, Private Member Functions, etc.) */
+h2.groupheader {
+  background: #e8eef6 !important;
+  color: #1e293b !important;
+  border: 1.5px solid #1e293b !important;
+  padding: 6px 12px !important;
+  margin-top: 20px !important;
+}
+
+/* Member Declarations Table (fixes dark rows in Doxygen 1.15) */
+table.memberdecls {
+  background-color: #ffffff !important;
+  border: 1.5px solid #1e293b !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+
+table.memberdecls td.memItemLeft,
+table.memberdecls td.memItemRight,
+table.memberdecls td.memTemplParams,
+table.memberdecls td.mdescLeft,
+table.memberdecls td.mdescRight {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+table.memberdecls a.el {
+  color: #2563b8 !important;
+  font-weight: 700 !important;
+}
+
+/* Member Details Cards */
 .memtitle {
-  background: #e8eef6;
-  border: 1.5px solid var(--border);
-  border-bottom: none;
-  color: var(--text);
-  font-weight: 700;
+  background: #e8eef6 !important;
+  border: 1.5px solid #1e293b !important;
+  border-bottom: none !important;
+  color: #1e293b !important;
+  font-weight: 700 !important;
 }
 
-.memproto {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  box-shadow: none;
+.memproto,
+.memdoc {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1.5px solid #1e293b !important;
+  box-shadow: none !important;
 }
 
 .memdoc {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-top: none;
-  box-shadow: none;
+  border-top: none !important;
 }
 
 div.fragment {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  padding: 8px 12px;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1.5px solid #1e293b !important;
+  padding: 8px 12px !important;
 }
 
 table.directory td.entry {
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1 !important;
 }
 
 table.directory tr.even {
-  background-color: #ffffff;
+  background-color: #ffffff !important;
 }
 
 table.directory tr.odd {
-  background-color: #f0f4fa;
+  background-color: #f0f4fa !important;
 }
 
 .navpath ul {
-  background: #e8eef6;
-  border-top: 2px solid var(--border);
+  background: #e8eef6 !important;
+  border-top: 2px solid #1e293b !important;
+  color: #1e293b !important;
 }
 
 .navpath li.navelem a {
-  color: var(--titlebar-blue);
-  font-weight: 700;
+  color: #2563b8 !important;
+  font-weight: 700 !important;
+}
+
+#MSearchBox {
+  background: #ffffff !important;
+  border: 1.5px solid #1e293b !important;
+}
+
+#MSearchField {
+  background: #ffffff !important;
+  color: #1e293b !important;
 }
