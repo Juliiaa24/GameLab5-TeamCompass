@@ -213,13 +213,15 @@ body {
   color: #2b3a67 !important;
 }
 
-/* Left Treeview & Right Page Nav Sidebars (fixes dark hover/selection in #page-nav) */
+/* Left Treeview & Right Page Nav Sidebars (100% light mode, no dark scroll-spy block) */
 #side-nav,
 #nav-tree,
 #page-nav,
 #page-nav-tree,
-#page-nav-contents {
+#page-nav-contents,
+#page-nav-resize-handle {
   background-color: #e8f1fb !important;
+  background-image: none !important;
   color: #2b3a67 !important;
 }
 
@@ -229,6 +231,20 @@ body {
 
 #page-nav {
   border-left: 2px solid #2b3a67 !important;
+}
+
+#page-nav *,
+#page-nav-tree * {
+  background-image: none !important;
+}
+
+#page-nav-tree ul,
+#page-nav-tree li,
+#page-nav-tree div,
+#page-nav-tree span,
+#page-nav-tree a {
+  background-color: transparent !important;
+  color: #2b3a67 !important;
 }
 
 #nav-tree a,
@@ -246,18 +262,30 @@ body {
   color: #2b3a67 !important;
 }
 
-#nav-tree .selected,
-#page-nav .selected,
-#page-nav-tree .selected,
-#page-nav-tree .item.selected {
+#nav-tree .selected {
   background: #2f6fc0 !important;
   color: #ffffff !important;
 }
 
-#nav-tree .selected a,
-#page-nav .selected a,
-#page-nav-tree .selected a {
+#nav-tree .selected a {
   color: #ffffff !important;
+}
+
+#page-nav-tree .selected,
+#page-nav-tree .active,
+#page-nav-tree li.active > div,
+#page-nav-tree li.active > a,
+#page-nav-tree a.active,
+#page-nav-tree .item.selected,
+#page-nav-tree .item.active {
+  background-color: #f4c430 !important;
+  color: #2b3a67 !important;
+  font-weight: bold !important;
+}
+
+#page-nav-tree .selected a,
+#page-nav-tree .active a {
+  color: #2b3a67 !important;
 }
 
 /* Main Content Area */
@@ -317,21 +345,35 @@ div.qindex a {
   font-weight: bold !important;
 }
 
-/* Section Headers */
+/* Section Headers (fit cleanly inside table.memberdecls without overflowing) */
+tr.heading td,
+td.groupheader {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
 h2.groupheader {
+  box-sizing: border-box !important;
+  width: 100% !important;
   background: #e8f1fb !important;
   color: #2b3a67 !important;
-  border: 2px solid #2b3a67 !important;
-  padding: 6px 12px !important;
-  margin-top: 20px !important;
+  border: none !important;
+  border-bottom: 2px solid #2b3a67 !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
 }
 
 /* Member Declarations Table */
 table.memberdecls {
+  box-sizing: border-box !important;
   background-color: #ffffff !important;
   border: 2px solid #2b3a67 !important;
   border-collapse: collapse !important;
   width: 100% !important;
+  margin: 14px 0 !important;
 }
 
 table.memberdecls td.memItemLeft,
