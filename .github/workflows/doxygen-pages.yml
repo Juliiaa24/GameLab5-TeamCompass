@@ -40,6 +40,32 @@ jobs:
           cp -r Documentation/Pages/. site/
           touch site/.nojekyll
 
+      - name: Inject shared portal tabs into Doxygen pages
+        run: |
+          python3 - <<'EOF'
+          import glob, re
+
+          bar = '''<nav class="portal-tabs" aria-label="Main navigation">
+            <a href="../" class="portal-brand">
+              <img src="../assets/game-logo.png" alt="ComputerLearner Logo" />
+              <span>ComputerLearner</span>
+            </a>
+            <div class="portal-nav">
+              <a href="../" class="portal-tab">Game Overview</a>
+              <a href="./" class="portal-tab active">Doxygen Docs</a>
+              <a href="https://myre36.itch.io/computer-learner" class="portal-tab itch" target="_blank" rel="noopener">Play on itch.io</a>
+            </div>
+          </nav>'''
+
+          for path in glob.glob("site/doxygen/*.html"):
+              with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                  html = f.read()
+              if 'class="portal-tabs"' not in html:
+                  html = re.sub(r'(<body[^>]*>)', r'\1\n' + bar, html, count=1, flags=re.IGNORECASE)
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(html)
+          EOF
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

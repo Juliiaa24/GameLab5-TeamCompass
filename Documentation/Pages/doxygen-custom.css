@@ -1,202 +1,335 @@
-/* ComputerLearner Retro Desktop Light Theme for Doxygen (forces light mode even on dark OS/browsers) */
+/* ComputerLearner Retro Desktop Theme for Doxygen (100% Light Mode) */
 html,
-:root {
+:root,
+body {
   color-scheme: light !important;
 
-  --desktop-bg: #b7cde4;
-  --window-bg: #f6f4eb;
-  --card-bg: #ffffff;
-  --border: #1e293b;
-  --titlebar-blue: #2563b8;
-  --gold: #f3c13a;
-  --green: #2db872;
-  --text: #1e293b;
-  --text-muted: #475569;
-
-  /* Override Doxygen 1.15 light & dark CSS variables */
-  --page-background-color: #f6f4eb !important;
-  --page-foreground-color: #1e293b !important;
-  --page-secondary-foreground-color: #475569 !important;
-  --page-link-color: #2563b8 !important;
-  --page-visited-link-color: #1d4ed8 !important;
-  --top-background-color: #2563b8 !important;
+  --page-background-color: #f6f3e8 !important;
+  --page-foreground-color: #2b3a67 !important;
+  --page-secondary-foreground-color: #4a5a86 !important;
+  --page-link-color: #2f6fc0 !important;
+  --page-visited-link-color: #1f4f90 !important;
+  --top-background-color: #2f6fc0 !important;
   --top-foreground-color: #ffffff !important;
-  --nav-background-color: #e8eef6 !important;
-  --nav-foreground-color: #1e293b !important;
-  --nav-border-color: #1e293b !important;
-  --nav-text-normal-color: #1e293b !important;
-  --nav-text-hover-color: #1e293b !important;
-  --nav-text-active-color: #1e293b !important;
-  --nav-menu-button-color: #1e293b !important;
-  --nav-arrow-color: #1e293b !important;
+  --nav-background-color: #e8f1fb !important;
+  --nav-foreground-color: #2b3a67 !important;
+  --nav-border-color: #2b3a67 !important;
+  --nav-text-normal-color: #2b3a67 !important;
+  --nav-text-hover-color: #2b3a67 !important;
+  --nav-text-active-color: #2b3a67 !important;
+  --nav-menu-background-color: #ffffff !important;
+  --nav-menu-foreground-color: #2b3a67 !important;
+  --nav-menu-active-color: #f4c430 !important;
+  --nav-menu-button-color: #2b3a67 !important;
+  --nav-arrow-color: #2b3a67 !important;
   --nav-arrow-selected-color: #ffffff !important;
-  --header-background-color: #2563b8 !important;
+  --header-background-color: #2f6fc0 !important;
   --header-foreground-color: #ffffff !important;
-  --memdef-border-color: #1e293b !important;
-  --memdef-title-background-color: #e8eef6 !important;
+  --memdef-border-color: #2b3a67 !important;
+  --memdef-title-background-color: #e8f1fb !important;
   --memdef-proto-background-color: #ffffff !important;
   --memdef-doc-background-color: #ffffff !important;
   --memdecl-background-color: #ffffff !important;
   --memdecl-border-color: #cbd5e1 !important;
-  --memdecl-foreground-color: #1e293b !important;
+  --memdecl-foreground-color: #2b3a67 !important;
   --memdecl-separator-color: #cbd5e1 !important;
-  --memdecl-template-color: #2563b8 !important;
+  --memdecl-template-color: #2f6fc0 !important;
+  --index-separator-color: #cbd5e1 !important;
+  --index-letter-background-color: #f4c430 !important;
+  --index-letter-foreground-color: #2b3a67 !important;
+  --index-even-background-color: #ffffff !important;
+  --index-odd-background-color: #f6f3e8 !important;
   --table-cell-border-color: #cbd5e1 !important;
-  --table-header-background-color: #2563b8 !important;
+  --table-header-background-color: #2f6fc0 !important;
   --table-header-foreground-color: #ffffff !important;
   --code-background-color: #ffffff !important;
-  --code-border-color: #1e293b !important;
+  --code-border-color: #2b3a67 !important;
   --search-background-color: #ffffff !important;
-  --search-foreground-color: #1e293b !important;
-  --search-magnification-background-color: #f3c13a !important;
-  --toc-background-color: #dce7f5 !important;
-  --toc-border-color: #1e293b !important;
-  --toc-header-color: #1e293b !important;
-  --toc-foreground-color: #1e293b !important;
-  --footer-background-color: #e8eef6 !important;
-  --footer-foreground-color: #1e293b !important;
+  --search-foreground-color: #2b3a67 !important;
+  --search-magnification-background-color: #f4c430 !important;
+  --toc-background-color: #e8f1fb !important;
+  --toc-border-color: #2b3a67 !important;
+  --toc-header-color: #2b3a67 !important;
+  --toc-foreground-color: #2b3a67 !important;
+  --footer-background-color: #2b3a67 !important;
+  --footer-foreground-color: #ffffff !important;
 }
 
 @media (prefers-color-scheme: dark) {
   html,
-  :root {
+  :root,
+  body {
     color-scheme: light !important;
-    --page-background-color: #f6f4eb !important;
-    --page-foreground-color: #1e293b !important;
-    --page-secondary-foreground-color: #475569 !important;
-    --page-link-color: #2563b8 !important;
-    --page-visited-link-color: #1d4ed8 !important;
+    --page-background-color: #f6f3e8 !important;
+    --page-foreground-color: #2b3a67 !important;
+    --page-secondary-foreground-color: #4a5a86 !important;
+    --page-link-color: #2f6fc0 !important;
+    --page-visited-link-color: #1f4f90 !important;
+    --nav-background-color: #e8f1fb !important;
+    --nav-foreground-color: #2b3a67 !important;
+    --nav-menu-background-color: #ffffff !important;
+    --nav-menu-foreground-color: #2b3a67 !important;
     --memdecl-background-color: #ffffff !important;
-    --memdecl-foreground-color: #1e293b !important;
+    --memdecl-foreground-color: #2b3a67 !important;
     --memdef-proto-background-color: #ffffff !important;
     --memdef-doc-background-color: #ffffff !important;
-    --toc-background-color: #dce7f5 !important;
-    --toc-foreground-color: #1e293b !important;
-    --footer-background-color: #e8eef6 !important;
-    --footer-foreground-color: #1e293b !important;
+    --index-even-background-color: #ffffff !important;
+    --index-odd-background-color: #f6f3e8 !important;
+    --toc-background-color: #e8f1fb !important;
+    --toc-foreground-color: #2b3a67 !important;
+    --footer-background-color: #2b3a67 !important;
+    --footer-foreground-color: #ffffff !important;
   }
 }
 
 body {
-  background-color: #f6f4eb !important;
-  color: #1e293b !important;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+  background-color: #f6f3e8 !important;
+  color: #2b3a67 !important;
+  font-family: Verdana, Tahoma, sans-serif !important;
+}
+
+/* Shared Top Tab Bar (makes Doxygen feel like a tab of the main page) */
+.portal-tabs {
+  background-color: #a9c8ec !important;
+  border-bottom: 3px solid #2b3a67 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+}
+
+.portal-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  color: #2b3a67 !important;
+  font-weight: bold !important;
+  font-size: 16px !important;
+}
+
+.portal-brand img {
+  width: 32px !important;
+  height: 32px !important;
+  object-fit: contain !important;
+  background-color: #ffffff !important;
+  border: 2px solid #2b3a67 !important;
+  padding: 2px !important;
+}
+
+.portal-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+.portal-tab {
+  display: inline-block !important;
+  padding: 5px 13px !important;
+  border: 2px solid #2b3a67 !important;
+  text-decoration: none !important;
+  font-weight: bold !important;
+  font-size: 13px !important;
+  background-color: #f6f3e8 !important;
+  color: #2b3a67 !important;
+}
+
+.portal-tab:hover {
+  background-color: #fff6d6 !important;
+}
+
+.portal-tab.active {
+  background-color: #2f6fc0 !important;
+  color: #ffffff !important;
+}
+
+.portal-tab.itch {
+  background-color: #e0545a !important;
+  color: #ffffff !important;
 }
 
 /* Classic Blue Title Area */
 #top {
-  background-color: #f6f4eb !important;
-  border-bottom: 2px solid #1e293b !important;
+  background-color: #f6f3e8 !important;
+  border-bottom: 3px solid #2b3a67 !important;
 }
 
 #titlearea {
-  background: #2563b8 !important;
+  background: #2f6fc0 !important;
   color: #ffffff !important;
-  border-bottom: 2px solid #1e293b !important;
+  border-bottom: 3px solid #2b3a67 !important;
   padding: 8px 14px !important;
 }
 
 #projectname {
   color: #ffffff !important;
-  font-weight: 800 !important;
-  font-size: 1.45rem !important;
+  font-weight: bold !important;
+  font-size: 1.4rem !important;
 }
 
 #projectbrief {
   color: #dbeafe !important;
 }
 
-/* Navigation Bar */
+/* Navigation Bar & Dropdown Submenus (fixes black dropdown in screenshot) */
 .sm-dox {
-  background: #e8eef6 !important;
-  border-bottom: 2px solid #1e293b !important;
+  background: #e8f1fb !important;
+  border-bottom: 2px solid #2b3a67 !important;
 }
 
 .sm-dox a,
 .sm-dox a:focus,
 .sm-dox a:hover,
 .sm-dox a:active {
-  color: #1e293b !important;
-  font-weight: 700 !important;
+  color: #2b3a67 !important;
+  font-weight: bold !important;
 }
 
 .sm-dox a:hover,
-.sm-dox li.current > a {
-  background: #f3c13a !important;
-  color: #1e293b !important;
+.sm-dox li.current > a,
+.sm-dox a.highlighted {
+  background: #f4c430 !important;
+  color: #2b3a67 !important;
 }
 
-/* Left Treeview & Right Page Nav Sidebars */
+.sm-dox ul,
+.sm-dox ul li,
+.sm-dox ul a {
+  background-color: #ffffff !important;
+  color: #2b3a67 !important;
+}
+
+.sm-dox ul {
+  border: 2px solid #2b3a67 !important;
+  box-shadow: 3px 3px 0 rgba(43, 58, 103, 0.25) !important;
+}
+
+.sm-dox ul a:hover,
+.sm-dox ul a:focus {
+  background-color: #f4c430 !important;
+  color: #2b3a67 !important;
+}
+
+/* Left Treeview & Right Page Nav Sidebars (fixes dark hover/selection in #page-nav) */
 #side-nav,
 #nav-tree,
 #page-nav,
-#page-nav-tree {
-  background-color: #dce7f5 !important;
-  color: #1e293b !important;
+#page-nav-tree,
+#page-nav-contents {
+  background-color: #e8f1fb !important;
+  color: #2b3a67 !important;
 }
 
 #side-nav {
-  border-right: 2px solid #1e293b !important;
+  border-right: 2px solid #2b3a67 !important;
 }
 
 #page-nav {
-  border-left: 2px solid #1e293b !important;
+  border-left: 2px solid #2b3a67 !important;
 }
 
 #nav-tree a,
-#page-nav a {
-  color: #1e293b !important;
+#page-nav a,
+#page-nav-tree .item,
+#page-nav-tree span {
+  color: #2b3a67 !important;
+  background-color: transparent !important;
+}
+
+#nav-tree .item:hover,
+#page-nav-tree .item:hover,
+#page-nav-tree a:hover {
+  background-color: #fff6d6 !important;
+  color: #2b3a67 !important;
 }
 
 #nav-tree .selected,
-#page-nav .selected {
-  background: #2563b8 !important;
+#page-nav .selected,
+#page-nav-tree .selected,
+#page-nav-tree .item.selected {
+  background: #2f6fc0 !important;
   color: #ffffff !important;
 }
 
 #nav-tree .selected a,
-#page-nav .selected a {
+#page-nav .selected a,
+#page-nav-tree .selected a {
   color: #ffffff !important;
 }
 
 /* Main Content Area */
 #doc-content,
 .contents {
-  background-color: #f6f4eb !important;
-  color: #1e293b !important;
+  background-color: #f6f3e8 !important;
+  color: #2b3a67 !important;
 }
 
 div.header {
-  background: #2563b8 !important;
+  background: #2f6fc0 !important;
   color: #ffffff !important;
-  border-bottom: 2px solid #1e293b !important;
+  border-bottom: 3px solid #2b3a67 !important;
   padding: 10px 16px !important;
 }
 
 div.header .title,
 div.header .ingroups a {
   color: #ffffff !important;
-  font-weight: 800 !important;
+  font-weight: bold !important;
 }
 
 div.header .summary a {
-  color: #f3c13a !important;
-  font-weight: 700 !important;
+  color: #f4c430 !important;
+  font-weight: bold !important;
 }
 
-/* Section Headers (Public Attributes, Private Member Functions, etc.) */
+/* Class Index / Alphabetical Index (fixes dark rows in screenshot) */
+div.classindex,
+table.classindex,
+table.classindex tr,
+table.classindex td,
+dl.classindex,
+dl.classindex dt,
+dl.classindex dd,
+div.qindex {
+  background-color: #ffffff !important;
+  color: #2b3a67 !important;
+}
+
+table.classindex td {
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+div.ah {
+  background-color: #f4c430 !important;
+  color: #2b3a67 !important;
+  border: 2px solid #2b3a67 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+div.classindex a,
+table.classindex a,
+div.qindex a {
+  color: #2f6fc0 !important;
+  font-weight: bold !important;
+}
+
+/* Section Headers */
 h2.groupheader {
-  background: #e8eef6 !important;
-  color: #1e293b !important;
-  border: 1.5px solid #1e293b !important;
+  background: #e8f1fb !important;
+  color: #2b3a67 !important;
+  border: 2px solid #2b3a67 !important;
   padding: 6px 12px !important;
   margin-top: 20px !important;
 }
 
-/* Member Declarations Table (fixes dark rows in Doxygen 1.15) */
+/* Member Declarations Table */
 table.memberdecls {
   background-color: #ffffff !important;
-  border: 1.5px solid #1e293b !important;
+  border: 2px solid #2b3a67 !important;
   border-collapse: collapse !important;
   width: 100% !important;
 }
@@ -207,29 +340,29 @@ table.memberdecls td.memTemplParams,
 table.memberdecls td.mdescLeft,
 table.memberdecls td.mdescRight {
   background-color: #ffffff !important;
-  color: #1e293b !important;
+  color: #2b3a67 !important;
   border-bottom: 1px solid #cbd5e1 !important;
 }
 
 table.memberdecls a.el {
-  color: #2563b8 !important;
-  font-weight: 700 !important;
+  color: #2f6fc0 !important;
+  font-weight: bold !important;
 }
 
 /* Member Details Cards */
 .memtitle {
-  background: #e8eef6 !important;
-  border: 1.5px solid #1e293b !important;
+  background: #e8f1fb !important;
+  border: 2px solid #2b3a67 !important;
   border-bottom: none !important;
-  color: #1e293b !important;
-  font-weight: 700 !important;
+  color: #2b3a67 !important;
+  font-weight: bold !important;
 }
 
 .memproto,
 .memdoc {
   background: #ffffff !important;
-  color: #1e293b !important;
-  border: 1.5px solid #1e293b !important;
+  color: #2b3a67 !important;
+  border: 2px solid #2b3a67 !important;
   box-shadow: none !important;
 }
 
@@ -239,8 +372,8 @@ table.memberdecls a.el {
 
 div.fragment {
   background: #ffffff !important;
-  color: #1e293b !important;
-  border: 1.5px solid #1e293b !important;
+  color: #2b3a67 !important;
+  border: 2px solid #2b3a67 !important;
   padding: 8px 12px !important;
 }
 
@@ -253,26 +386,28 @@ table.directory tr.even {
 }
 
 table.directory tr.odd {
-  background-color: #f0f4fa !important;
+  background-color: #f6f3e8 !important;
 }
 
-.navpath ul {
-  background: #e8eef6 !important;
-  border-top: 2px solid #1e293b !important;
-  color: #1e293b !important;
+.navpath ul,
+#nav-path {
+  background: #2b3a67 !important;
+  border-top: 2px solid #2b3a67 !important;
+  color: #ffffff !important;
 }
 
-.navpath li.navelem a {
-  color: #2563b8 !important;
-  font-weight: 700 !important;
+.navpath li.navelem a,
+.navpath li.footer {
+  color: #ffffff !important;
+  font-weight: bold !important;
 }
 
 #MSearchBox {
   background: #ffffff !important;
-  border: 1.5px solid #1e293b !important;
+  border: 2px solid #2b3a67 !important;
 }
 
 #MSearchField {
   background: #ffffff !important;
-  color: #1e293b !important;
+  color: #2b3a67 !important;
 }

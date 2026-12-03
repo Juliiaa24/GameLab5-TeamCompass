@@ -5,435 +5,429 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ComputerLearner — Team Compass</title>
   <style>
-    :root {
-      --desktop-bg: #b7cde4;
-      --window-bg: #f6f4eb;
-      --card-bg: #ffffff;
-      --notice-bg: #f7f0c6;
-      --border: #1e293b;
-      --titlebar-blue: #2563b8;
-      --close-red: #e14b4b;
-      --btn-gold: #f3c13a;
-      --btn-green: #2db872;
-      --btn-blue: #2563b8;
-      --btn-coral: #fa5c5c;
-      --text: #1e293b;
-      --text-muted: #475569;
-    }
-
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--desktop-bg);
-      color: var(--text);
+      margin: 0;
+      padding: 0 16px 32px 16px;
+      background-color: #a9c8ec;
+      font-family: Verdana, Tahoma, sans-serif;
+      font-size: 15px;
       line-height: 1.5;
-      padding: 24px 16px 48px;
+      color: #2b3a67;
     }
 
-    .container {
-      max-width: 960px;
+    .page-container {
+      max-width: 980px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
     }
 
-    /* Classic Retro Window */
-    .win {
-      background: var(--window-bg);
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.18);
-    }
-
-    .win-titlebar {
-      background: var(--titlebar-blue);
-      color: #ffffff;
-      padding: 6px 10px;
+    /* Shared Top Tab Bar */
+    .portal-tabs {
+      max-width: 980px;
+      margin: 0 auto 16px auto;
+      background-color: #f6f3e8;
+      border: 3px solid #2b3a67;
+      border-top: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 2px solid var(--border);
-      font-weight: 700;
-      font-size: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #2b3a67;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .portal-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background-color: #ffffff;
+      border: 2px solid #2b3a67;
+      padding: 2px;
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .portal-tab {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 2px solid #2b3a67;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      background-color: #ffffff;
+      color: #2b3a67;
+    }
+
+    .portal-tab:hover {
+      background-color: #fff6d6;
+    }
+
+    .portal-tab.active {
+      background-color: #2f6fc0;
+      color: #ffffff;
+    }
+
+    .portal-tab.itch {
+      background-color: #e0545a;
+      color: #ffffff;
+    }
+
+    /* Classic Window */
+    .win-box {
+      width: 100%;
+      border: 3px solid #2b3a67;
+      background-color: #f6f3e8;
+      margin-bottom: 24px;
+    }
+
+    .win-header {
+      background-color: #2f6fc0;
+      border-bottom: 3px solid #2b3a67;
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
     }
 
     .win-controls {
       display: flex;
-      gap: 4px;
+      gap: 6px;
     }
 
     .win-btn {
-      width: 20px;
-      height: 18px;
-      border: 1.5px solid var(--border);
-      background: #e2e8f0;
-      color: var(--border);
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
+      background-color: #4f8fe0;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      padding: 2px 9px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: bold;
       user-select: none;
     }
 
     .win-btn.close {
-      background: var(--close-red);
-      color: #ffffff;
+      background-color: #e0545a;
     }
 
     .win-body {
-      padding: 20px 24px;
+      padding: 24px;
     }
 
-    /* Custom Retro Desktop Banner */
-    .banner-strip {
-      background: linear-gradient(90deg, #1d4ed8 0%, #2563b8 60%, #3b82f6 100%);
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.18);
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: #ffffff;
-    }
-
-    .banner-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .banner-logo {
-      width: 64px;
-      height: 64px;
-      background: var(--window-bg);
-      border: 2px solid var(--border);
-      padding: 6px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .banner-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .banner-sub {
-      font-size: 13.5px;
-      color: #dbeafe;
-    }
-
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .banner-cta {
-      border: 2px solid var(--border);
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease, filter 0.1s ease;
-    }
-
-    .banner-cta:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .banner-cta.itch {
-      background: var(--btn-coral);
-      color: #ffffff;
-    }
-
-    .banner-cta.docs {
-      background: var(--btn-gold);
-      color: var(--border);
-    }
-
-    /* Welcome Hero Window */
-    .welcome-body {
+    /* Hero */
+    .hero-title {
+      margin: 0 0 10px 0;
+      font-size: 40px;
+      line-height: 1.1;
+      color: #2b3a67;
       text-align: center;
-      padding: 26px 24px;
     }
 
-    .welcome-body h1 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 8px;
+    .hero-sub {
+      margin: 0 0 24px 0;
+      font-size: 17px;
+      color: #4a5a86;
+      text-align: center;
     }
 
-    .welcome-body p {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      max-width: 660px;
-      margin: 0 auto 20px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 220px));
       justify-content: center;
       gap: 14px;
     }
 
-    .retro-pill {
-      display: inline-block;
-      min-width: 195px;
-      padding: 10px 18px;
-      border: 2px solid var(--border);
-      font-weight: 700;
-      font-size: 13.5px;
+    .pill-box {
+      padding: 12px 8px;
       text-align: center;
+      font-weight: bold;
     }
 
-    .retro-pill.gold {
-      background: var(--btn-gold);
-      color: var(--border);
+    .pill-gold {
+      background-color: #f4c430;
+      color: #2b3a67;
+      border: 3px solid #b8901a;
+      border-bottom: 6px solid #b8901a;
     }
 
-    .retro-pill.green {
-      background: var(--btn-green);
+    .pill-green {
+      background-color: #3dbb78;
       color: #ffffff;
+      border: 3px solid #2a8a56;
+      border-bottom: 6px solid #2a8a56;
     }
 
-    .retro-pill.blue {
-      background: var(--btn-blue);
+    .pill-blue {
+      background-color: #2f6fc0;
       color: #ffffff;
+      border: 3px solid #1f4f90;
+      border-bottom: 6px solid #1f4f90;
     }
 
-    /* Yellow Notice Box */
+    /* Notice */
     .notice-box {
-      background: var(--notice-bg);
-      border: 2px solid var(--border);
-      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.14);
-      padding: 14px 18px;
-      font-size: 13.5px;
+      border: 3px solid #2b3a67;
+      border-left: 12px solid #3dbb78;
+      background-color: #e6f7ec;
+      padding: 16px 20px;
+      margin-bottom: 24px;
     }
 
     .notice-box strong {
       display: block;
-      margin-bottom: 2px;
-      font-size: 14px;
+      margin-bottom: 4px;
+      font-size: 16px;
     }
 
-    /* 2x2 Feature Cards Grid */
-    .intro-text {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
+    /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
 
-    @media (max-width: 680px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .plain-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      padding: 14px 16px;
-    }
-
-    .plain-card h3 {
-      font-size: 14.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .plain-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* 3-Column Colored-Header Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
+    .card {
+      background-color: #ffffff;
+      border: 3px solid #2b3a67;
+      padding: 14px;
+    }
+
+    .card.top-gold { border-top: 10px solid #f4c430; }
+    .card.top-green { border-top: 10px solid #3dbb78; }
+    .card.top-blue { border-top: 10px solid #2f6fc0; }
+    .card.top-red { border-top: 10px solid #e0545a; }
+    .card.cream { background-color: #fff6d6; }
+
+    .card h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    .card ol,
+    .card ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .card-full {
+      margin-top: 14px;
+    }
+
+    .shot-card {
+      background-color: #ffffff;
+      border: 3px solid #2b3a67;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .shot-card img {
+      width: 100%;
+      display: block;
+      border: 2px solid #2b3a67;
+    }
+
+    .shot-card p {
+      margin: 8px 0 2px 0;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .roadmap-card {
+      background-color: #ffffff;
+      border: 3px solid #2b3a67;
+    }
+
+    .roadmap-head {
+      background-color: #2f6fc0;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-bottom: 3px solid #2b3a67;
+      font-weight: bold;
+    }
+
+    .roadmap-body {
+      padding: 12px 12px 6px 12px;
+    }
+
+    .roadmap-body ul {
+      margin: 0;
+      padding-left: 22px;
+      list-style-type: square;
+    }
+
+    .roadmap-body li {
+      margin-bottom: 6px;
+    }
+
+    /* Link Buttons */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: block;
+      padding: 14px 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .link-btn.blue {
+      background-color: #2f6fc0;
+      color: #ffffff;
+      border: 3px solid #1f4f90;
+      border-bottom: 6px solid #1f4f90;
+    }
+
+    .link-btn.green {
+      background-color: #3dbb78;
+      color: #ffffff;
+      border: 3px solid #2a8a56;
+      border-bottom: 6px solid #2a8a56;
+    }
+
+    .link-btn.gold {
+      background-color: #f4c430;
+      color: #2b3a67;
+      border: 3px solid #b8901a;
+      border-bottom: 6px solid #b8901a;
+    }
+
+    .link-btn.red {
+      background-color: #e0545a;
+      color: #ffffff;
+      border: 3px solid #a33338;
+      border-bottom: 6px solid #a33338;
+    }
+
+    .status-footer {
+      background-color: #2b3a67;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
     @media (max-width: 760px) {
-      .grid-3 {
+      .pill-row,
+      .grid-2,
+      .grid-3,
+      .links-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    .header-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .header-card-top {
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .header-card-top.green {
-      background: var(--btn-green);
-      color: #ffffff;
-    }
-
-    .header-card-top.gold {
-      background: var(--btn-gold);
-      color: var(--border);
-    }
-
-    .header-card-top.blue {
-      background: var(--btn-blue);
-      color: #ffffff;
-    }
-
-    .header-card-body {
-      padding: 12px 14px;
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .header-card-body ul {
-      padding-left: 18px;
-      color: var(--text-muted);
-    }
-
-    .header-card-body li {
-      margin-bottom: 4px;
-    }
-
-    .card-link {
-      margin-top: auto;
-      display: inline-block;
-      font-weight: 700;
-      color: var(--titlebar-blue);
-      text-decoration: none;
-      font-size: 13px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    .footer-bar {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text);
-      padding-top: 4px;
-    }
-
-    .footer-bar a {
-      color: #1d4ed8;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .footer-bar a:hover {
-      text-decoration: underline;
+      .hero-title {
+        font-size: 30px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Custom Retro Banner -->
-    <div class="banner-strip">
-      <div class="banner-left">
-        <img src="assets/game-logo.png" alt="ComputerLearner Logo" class="banner-logo" />
-        <div>
-          <div class="banner-title">ComputerLearner</div>
-          <div class="banner-sub">Team Compass · Game Lab 5: Games for Learning · Nord University</div>
-        </div>
-      </div>
-      <div class="banner-actions">
-        <a href="https://myre36.itch.io/computer-learner" class="banner-cta itch" target="_blank" rel="noopener">Play on itch.io</a>
-        <a href="./doxygen/" class="banner-cta docs">Open Doxygen Docs</a>
-      </div>
+  <!-- Shared Top Tab Bar -->
+  <nav class="portal-tabs" aria-label="Main navigation">
+    <a href="./" class="portal-brand">
+      <img src="assets/game-logo.png" alt="ComputerLearner Logo" />
+      <span>ComputerLearner</span>
+    </a>
+    <div class="portal-nav">
+      <a href="./" class="portal-tab active">Game Overview</a>
+      <a href="./doxygen/" class="portal-tab">Doxygen Docs</a>
+      <a href="https://myre36.itch.io/computer-learner" class="portal-tab itch" target="_blank" rel="noopener">Play on itch.io</a>
     </div>
+  </nav>
 
-    <!-- Welcome Window -->
-    <section class="win">
-      <div class="win-titlebar">
+  <div class="page-container">
+    <!-- Welcome to ComputerLearner! -->
+    <section class="win-box">
+      <div class="win-header">
         <span>Welcome to ComputerLearner!</span>
         <div class="win-controls" aria-hidden="true">
           <span class="win-btn">_</span>
           <span class="win-btn">□</span>
-          <span class="win-btn close">×</span>
+          <span class="win-btn close">X</span>
         </div>
       </div>
-      <div class="welcome-body">
-        <h1>ComputerLearner</h1>
-        <p>
-          A game that turns the desktop into a playground, so children can learn to use the mouse,
-          the keyboard and their first computer tools.
+      <div class="win-body">
+        <h1 class="hero-title">ComputerLearner</h1>
+        <p class="hero-sub">
+          A game that turns the desktop into a playground, so children can learn to use the mouse, the keyboard and their first computer tools.
         </p>
-        <div class="btn-row">
-          <span class="retro-pill gold">Practice the mouse</span>
-          <span class="retro-pill green">Learn to type</span>
-          <span class="retro-pill blue">Explore the desktop</span>
+        <div class="pill-row">
+          <div class="pill-box pill-gold">Practice the mouse</div>
+          <div class="pill-box pill-green">Learn to type</div>
+          <div class="pill-box pill-blue">Explore the desktop</div>
         </div>
       </div>
     </section>
 
-    <!-- Notice Box -->
+    <!-- University project -->
     <div class="notice-box">
-      <strong>Work in progress &amp; university project</strong>
-      We are a team of students making this game for our Game Lab class. It is still in development: we are adding new things and fixing bugs every week.
+      <strong>University project</strong>
+      This game was made by a team of students for our Game Lab class. Thanks for playing it!
     </div>
 
-    <!-- What is ComputerLearner? Window -->
-    <section class="win">
-      <div class="win-titlebar">
+    <!-- What is ComputerLearner? -->
+    <section class="win-box">
+      <div class="win-header">
         <span>What is ComputerLearner?</span>
         <div class="win-controls" aria-hidden="true">
           <span class="win-btn">_</span>
           <span class="win-btn">□</span>
-          <span class="win-btn close">×</span>
+          <span class="win-btn close">X</span>
         </div>
       </div>
       <div class="win-body">
-        <p class="intro-text">
+        <p style="margin:0 0 16px 0;font-size:16px;">
           ComputerLearner simulates a real desktop. Children move windows, click, aim and type in a safe place where nothing can break, and learn the basics of using a computer while they play.
         </p>
         <div class="grid-2">
-          <div class="plain-card">
+          <div class="card top-gold">
             <h3>Real desktop feel</h3>
             <p>Move, resize and close windows just like on a real computer.</p>
           </div>
-          <div class="plain-card">
+          <div class="card top-green">
             <h3>Mini-games</h3>
-            <p>Short games will be added after the final submission.</p>
+            <p>Short games to practice clicking, dragging and aiming.</p>
           </div>
-          <div class="plain-card">
+          <div class="card top-blue">
             <h3>Learning by repetition</h3>
             <p>Progressive, observable and repeated practice, so each skill sticks.</p>
           </div>
-          <div class="plain-card">
+          <div class="card top-red">
             <h3>Part-whole approach</h3>
             <p>Each skill is taught separately, then combined to master harder ones.</p>
           </div>
@@ -441,23 +435,59 @@
       </div>
     </section>
 
-    <!-- Controls Window -->
-    <section class="win">
-      <div class="win-titlebar">
+    <!-- How to play -->
+    <section class="win-box">
+      <div class="win-header">
+        <span>How to play</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">X</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 14px 0;">You can play ComputerLearner in your browser or download it to your computer.</p>
+        <div class="grid-2">
+          <div class="card top-gold">
+            <h3>Web version</h3>
+            <ol>
+              <li>Open the Itch page and click the play button.</li>
+              <li>Press Play in the main menu.</li>
+              <li>Complete the simple tasks using your mouse, keyboard and windows explorer.</li>
+            </ol>
+            <p style="margin-top:10px;"><strong>Note:</strong> this version is not as optimized. The mouse can be less responsive and the aspect ratio may get distorted.</p>
+          </div>
+          <div class="card top-green">
+            <h3>Downloadable version</h3>
+            <ol>
+              <li>Go to the Itch page, scroll all the way down and click the download button. Wait for the download to finish.</li>
+              <li>Open your Downloads folder and unzip the build.</li>
+              <li>Open the unzipped folder and double-click the “ComputerLearner” exe.</li>
+              <li>If Windows shows a warning, click “More info” and then “Run anyway”.</li>
+              <li>Press Play in the main menu and complete the simple tasks using your mouse, keyboard and windows explorer.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="win-box">
+      <div class="win-header">
         <span>Controls</span>
         <div class="win-controls" aria-hidden="true">
           <span class="win-btn">_</span>
           <span class="win-btn">□</span>
-          <span class="win-btn close">×</span>
+          <span class="win-btn close">X</span>
         </div>
       </div>
       <div class="win-body">
         <div class="grid-2">
-          <div class="plain-card">
+          <div class="card cream top-gold">
             <h3>Mouse</h3>
             <p>Click, drag windows and play the games.</p>
           </div>
-          <div class="plain-card">
+          <div class="card cream top-blue">
             <h3>Keyboard</h3>
             <p>Type inside the learning applications.</p>
           </div>
@@ -465,60 +495,135 @@
       </div>
     </section>
 
-    <!-- Doxygen Code Documentation Window -->
-    <section class="win">
-      <div class="win-titlebar">
-        <span>Doxygen Code Documentation</span>
+    <!-- Screenshots -->
+    <section class="win-box">
+      <div class="win-header">
+        <span>Screenshots</span>
         <div class="win-controls" aria-hidden="true">
           <span class="win-btn">_</span>
           <span class="win-btn">□</span>
-          <span class="win-btn close">×</span>
+          <span class="win-btn close">X</span>
         </div>
       </div>
       <div class="win-body">
         <div class="grid-3">
-          <div class="header-card">
-            <div class="header-card-top green">Classes &amp; Hierarchy</div>
-            <div class="header-card-body">
-              <ul>
-                <li>All C# classes &amp; structs</li>
-                <li>MonoBehaviour inheritance</li>
-                <li>Namespaces &amp; interfaces</li>
-              </ul>
-              <a href="./doxygen/annotated.html" class="card-link">Open Class List →</a>
-            </div>
+          <div class="shot-card">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAzMDMyMy8zMzI0NTIxMS5wbmc=/original/H99IJG.png" alt="Desktop interface" />
+            <p>Desktop interface</p>
           </div>
-
-          <div class="header-card">
-            <div class="header-card-top gold">Source Files</div>
-            <div class="header-card-body">
-              <ul>
-                <li>DesktopSystem &amp; Apps</li>
-                <li>Tasks &amp; Assessment</li>
-                <li>Managers, UI &amp; Networking</li>
-              </ul>
-              <a href="./doxygen/files.html" class="card-link">Browse Files →</a>
-            </div>
+          <div class="shot-card">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAzMDMyMy8zMzI0NDY2MC5wbmc=/original/noZIVI.png" alt="Click level" />
+            <p>Click level</p>
           </div>
-
-          <div class="header-card">
-            <div class="header-card-top blue">Full API Portal</div>
-            <div class="header-card-body">
-              <ul>
-                <li>Doxygen main index</li>
-                <li>Searchable symbol tree</li>
-                <li>Auto-updated via Actions</li>
-              </ul>
-              <a href="./doxygen/" class="card-link">Open Doxygen Home →</a>
-            </div>
+          <div class="shot-card">
+            <img src="https://img.itch.zone/aW1hZ2UvNTAzMDMyMy8zMzI0NDkyNS5wbmc=/original/BhshtP.png" alt="Window in the desktop" />
+            <p>Window in the desktop</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="footer-bar">
-      ComputerLearner · Team Compass · <a href="https://myre36.itch.io/computer-learner" target="_blank" rel="noopener">itch.io</a> · <a href="./doxygen/">Doxygen API</a> · <a href="https://github.com/Juliiaa24/GameLab5-TeamCompass" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    <!-- Development roadmap -->
+    <section class="win-box">
+      <div class="win-header">
+        <span>Development roadmap</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">X</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="roadmap-card">
+          <div class="roadmap-head">Coming next</div>
+          <div class="roadmap-body">
+            <ul>
+              <li>Support for server connection in teacher mode</li>
+              <li>Adding more minigames</li>
+              <li>Translation to other languages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to use teacher mode -->
+    <section class="win-box">
+      <div class="win-header">
+        <span>How to use teacher mode</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">X</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 14px 0;">Teacher mode lets teachers manage the progress of individual students or entire classes, in two modes: Local and Host.</p>
+        <div class="grid-2">
+          <div class="card top-blue">
+            <h3>Access and security</h3>
+            <ul style="list-style-type:square;">
+              <li>Open it with the button in the bottom-right corner and enter the PIN (default: <strong>1234</strong>).</li>
+              <li>Set a new 4-digit PIN with “Save pin” before closing.</li>
+              <li>Click “Lock and student mode” to return to student mode.</li>
+            </ul>
+          </div>
+          <div class="card top-gold">
+            <h3>Local mode</h3>
+            <ul style="list-style-type:square;">
+              <li>Choose the level: Beginner, Intermediate or Advanced.</li>
+              <li>Run an initial assessment (optional).</li>
+              <li>Download results and reset progress.</li>
+            </ul>
+          </div>
+          <div class="card top-green">
+            <h3>Host mode</h3>
+            <ul style="list-style-type:square;">
+              <li>Click “Open teacher dashboard” to manage several students on the same network.</li>
+              <li>Click “Start class server” so students can join.</li>
+              <li>Students connected to a class server cannot access teacher mode.</li>
+            </ul>
+          </div>
+          <div class="card top-blue">
+            <h3>Host mode features</h3>
+            <ul style="list-style-type:square;">
+              <li>Set individual progress and the starting point of the class.</li>
+              <li>Configure the assessment level per student or per group.</li>
+              <li>Lock or unlock name changes.</li>
+              <li>Lock or unlock leaving the server.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card top-red card-full">
+          <h3>Network requirements</h3>
+          <p style="margin-bottom:8px;">Teacher and student computers must use a <strong>Private</strong> network profile (Windows network properties).</p>
+          <p>The system is designed to integrate with an external server, which would remove this requirement. We could not find a free server suitable for the project.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project links -->
+    <section class="win-box">
+      <div class="win-header">
+        <span>Project links</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="win-btn">_</span>
+          <span class="win-btn">□</span>
+          <span class="win-btn close">X</span>
+        </div>
+      </div>
+      <div class="win-body">
+        <p style="margin:0 0 14px 0;">Source code, project website and technical documentation.</p>
+        <div class="links-grid">
+          <a href="https://myre36.itch.io/computer-learner" target="_blank" rel="noopener" class="link-btn red">Play on itch.io</a>
+          <a href="https://github.com/Juliiaa24/GameLab5-TeamCompass" target="_blank" rel="noopener" class="link-btn blue">GitHub repository</a>
+          <a href="https://juliiaa24.github.io/GameLab5-TeamCompass/" class="link-btn green">GitHub Pages</a>
+          <a href="./doxygen/" class="link-btn gold">Documentation</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-footer">Status: finished — thanks for playing!</div>
   </div>
 </body>
 </html>
