@@ -1,5 +1,5 @@
 /**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Date: 09/10/26
  * Description: Clean, geometric Initial Assessment Test for ComputerLearner in Light Mode.
  *              Evaluates basic mouse skills independently with minimal feedback,

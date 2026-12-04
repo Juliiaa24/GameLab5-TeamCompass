@@ -1,0 +1,9 @@
+# Local reports & build artifacts
+JuliaIndividual Report/
+site/
+Documentation/Doxyfile/doxygen_log.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

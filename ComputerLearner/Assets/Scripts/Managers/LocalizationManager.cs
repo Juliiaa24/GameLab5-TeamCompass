@@ -1,5 +1,5 @@
 /**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Date: 09/10/26
  * Description: Central manager for loading localized JSON dialogs and instructions.
  *              Supports language codes (EN, ES), persistence via PlayerPrefs,

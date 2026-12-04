@@ -1,5 +1,5 @@
 /**
- * Author: TeamCompass (Diego & AI)
+ * Author: TeamCompass (Diego)
  * Date: 23/10/2026
  * Description: Animated level results modal displaying a single earned medal (Bronze, Silver, Gold).
  *              Featuring a large rewarding hero medal reveal with overshoot pop and audio chime.

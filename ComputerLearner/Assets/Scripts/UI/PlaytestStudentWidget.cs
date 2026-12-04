@@ -1,5 +1,5 @@
 ﻿/**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Description: Scene-serialized controller for:
  *              1) The cheerful Student Welcome Name card on Menu.unity ("Hi, [Name]!")
  *              2) Playtest Student ID display, Data Export & AutoDownload inside Teacher Mode Panel

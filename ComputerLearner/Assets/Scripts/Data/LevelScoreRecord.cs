@@ -1,5 +1,5 @@
 /**
- * Author: TeamCompass (Diego & AI)
+ * Author: TeamCompass (Diego)
  * Date: 23/10/2026
  * Description: Data structures for Level Medal evaluation and persistent player records.
  */

@@ -1,5 +1,5 @@
 /**
- * Author: TeamCompass (Diego & AI)
+ * Author: TeamCompass (Diego)
  * Date: 23/10/2026
  * Description: Procedural and cached visual assets (Sprites, Colors, Badges) for Medals & Trophy UI.
  *              Loads real medal sprites from Art/UI/Medals with procedural fallbacks.

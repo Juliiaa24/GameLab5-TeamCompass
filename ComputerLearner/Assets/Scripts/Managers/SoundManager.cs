@@ -1,5 +1,5 @@
 /**
- * Author: TeamCompass (Diego & AI)
+ * Author: TeamCompass (Diego)
  * Date: 23/10/2026
  * Description: Centralized Sound & Audio system with procedural sound synthesis fallback
  *              and screen-shake haptic feedback integration.

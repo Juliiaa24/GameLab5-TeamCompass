@@ -13,6 +13,10 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/[Gg]enerated[Aa]ssets/
+/[Dd]ata/
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/Assessment/
 *.log
 *.log.meta
 

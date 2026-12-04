@@ -1,5 +1,5 @@
 /**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Date: 01/11/2026
  * Description: Manages Playtesting Student IDs (auto-incremental S01, S02... + custom override)
  *              and exports clear, human-readable English student reports (.txt, .html, Excel-ready .csv, and .json)

@@ -1,5 +1,5 @@
 /**
- * Author: TeamCompass (Diego & AI)
+ * Author: TeamCompass (Diego)
  * Date: 23/10/2026
  * Description: Persistent fullscreen CRT monitor overlay controller.
  *              Instantiates the user-configured CRT prefab (Assets/Prefabs/UI/CRT_GlobalOverlay.prefab)

@@ -1,5 +1,5 @@
 /**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Date: 09/10/26
  * Description: UI button component that toggles the game's language and updates its label.
  */

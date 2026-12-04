@@ -1,5 +1,5 @@
 /**
- * Author: Julia & AI (TeamCompass)
+ * Author: Julia (TeamCompass)
  * Date: 09/10/26
  * Description: UI dropdown component that switches between English (EN), Spanish (ES), and Norwegian (NO)
  *              and keeps the dropdown state and Main Menu button texts synchronized with LocalizationManager.
